@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendimiento de Computadores - Resumen Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .definition {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .formula {
+            background: #2d3748;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.2em;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .example {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .important {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .option {
+            margin: 10px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            text-align: center;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        
+        .incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Rendimiento de Computadores</h1>
+        
+        <div class="concept-box">
+            <h3>🎯 Definición de Rendimiento (Performance)</h3>
+            <p><strong>Rendimiento:</strong> Producto o utilidad que rinde o da alguien o algo. En computación, se refiere a qué tan bien ejecuta un sistema las tareas asignadas.</p>
+        </div>
+
+        <h2>1. Métricas Fundamentales</h2>
+        
+        <h3>📈 Throughput (Productividad)</h3>
+        <div class="definition">
+            <p><strong>Throughput:</strong> Medida de cuántas tareas puede ejecutar un computador en una cantidad de tiempo determinado.</p>
+            <p>Es como medir cuántos pasajeros puede transportar un avión por hora.</p>
+        </div>
+
+        <div class="example">
+            <h4>🛫 Ejemplo con Aviones:</h4>
+            <table>
+                <tr>
+                    <th>Avión</th>
+                    <th>Capacidad</th>
+                    <th>Velocidad (km/h)</th>
+                    <th>Rendimiento (pasajeros×km/h)</th>
+                </tr>
+                <tr>
+                    <td>Boeing 777</td>
+                    <td>375 pasajeros</td>
+                    <td>982</td>
+                    <td>368,250</td>
+                </tr>
+                <tr>
+                    <td>Boeing 747</td>
+                    <td>470 pasajeros</td>
+                    <td>982</td>
+                    <td><strong>461,540</strong> ⭐</td>
+                </tr>
+                <tr>
+                    <td>Concorde</td>
+                    <td>132 pasajeros</td>
+                    <td>2,174</td>
+                    <td>286,968</td>
+                </tr>
+            </table>
+            <p>💡 El Boeing 747 tiene mejor throughput aunque el Concorde es más rápido.</p>
+        </div>
+
+        <h3>⏱️ Tiempo de Ejecución</h3>
+        <div class="definition">
+            <p><strong>Tiempo de Ejecución:</strong> Tiempo total requerido por el computador para completar una tarea, incluyendo accesos a disco, memoria, dispositivos I/O, etc.</p>
+            <p><strong>Regla de Oro:</strong> El computador más rápido es el que tiene el <span class="highlight">menor tiempo de ejecución</span>.</p>
+        </div>
+
+        <div class="important">
+            <p>⚠️ <strong>Importante:</strong> El tiempo de ejecución es LA MEJOR métrica de rendimiento porque refleja el desempeño real del sistema completo.</p>
+        </div>
+
+        <h2>2. El Reloj del Procesador</h2>
+        
+        <div class="concept-box">
+            <h3>🕐 Conceptos del Reloj</h3>
+            
+            <p><strong>Período del Reloj:</strong> Duración de un ciclo de reloj</p>
+            <ul>
+                <li>Ejemplo: 250ps = 0.25ns = 250×10⁻¹² segundos</li>
+            </ul>
+            
+            <p style="margin-top: 15px;"><strong>Frecuencia (Tasa) de Reloj:</strong> Ciclos por unidad de tiempo</p>
+            <ul>
+                <li>Ejemplo: 4GHz = 4000 MHz = 4×10⁹ Hz</li>
+                <li>Significa: 4 mil millones de ciclos por segundo</li>
+            </ul>
+            
+            <div class="formula">
+                Frecuencia = 1 / Período
+            </div>
+        </div>
+
+        <h2>3. Tiempo de CPU</h2>
+        
+        <div class="definition">
+            <p><strong>Tiempo de CPU:</strong> Tiempo que la CPU gasta en realizar los cómputos para una tarea específica, <span class="highlight">sin incluir</span> los tiempos asociados a I/O.</p>
+        </div>
+
+        <h3>📝 Comandos en Linux</h3>
+        <div class="example">
+            <p>En GNU/Linux se usa <code>/usr/bin/time -p</code> para medir tiempos:</p>
+            <ul>
+                <li><strong>real:</strong> Tiempo total transcurrido (tiempo de reloj)</li>
+                <li><strong>user:</strong> Tiempo de CPU en modo usuario</li>
+                <li><strong>sys:</strong> Tiempo de CPU en modo sistema</li>
+            </ul>
+        </div>
+
+        <h3>🧮 Fórmulas Básicas</h3>
+        
+        <div class="formula">
+            Tiempo de CPU = Ciclos de Reloj × Período de Reloj
+        </div>
+        
+        <div class="formula">
+            Tiempo de CPU = Ciclos de Reloj / Tasa de Reloj
+        </div>
+
+        <div class="example">
+            <h4>💼 Ejemplo Práctico:</h4>
+            <p><strong>Situación:</strong> Un programa corre en 10 segundos en el computador A (4 GHz). Queremos que el computador B lo ejecute en 6 segundos, pero requerirá 1.2 veces más ciclos.</p>
+            
+            <p><strong>Solución:</strong></p>
+            <ol>
+                <li>Ciclos de A = 10 seg × 4×10⁹ ciclos/seg = 40×10⁹ ciclos</li>
+                <li>Ciclos de B = 1.2 × 40×10⁹ = 48×10⁹ ciclos</li>
+                <li>Tasa de B = 48×10⁹ / 6 seg = <strong>8 GHz</strong></li>
+            </ol>
+            <p>✅ Necesitamos un procesador de 8 GHz.</p>
+        </div>
+
+        <h2>4. CPI - Ciclos Por Instrucción</h2>
+        
+        <div class="concept-box">
+            <h3>📊 ¿Qué es el CPI?</h3>
+            <p><strong>CPI (Cycles Per Instruction):</strong> Número promedio de ciclos de reloj que toma ejecutar una instrucción.</p>
+            
+            <div class="formula">
+                Ciclos de Reloj = Número de Instrucciones × CPI
+            </div>
+            
+            <div class="formula">
+                Tiempo de CPU = Instrucciones × CPI × Período de Reloj
+            </div>
+        </div>
+
+        <div class="important">
+            <p>⚡ <strong>Factores que afectan el rendimiento:</strong></p>
+            <ul>
+                <li><strong>Compilador:</strong> Genera más o menos instrucciones</li>
+                <li><strong>ISA:</strong> Diferentes tipos de instrucciones (ALU, load/store, branch)</li>
+                <li><strong>Implementación:</strong> Cada tipo de instrucción requiere diferente cantidad de ciclos</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h4>🔄 Comparación de Computadores:</h4>
+            <p><strong>Situación:</strong> Dos computadores con la misma ISA pero diferente implementación:</p>
+            <table>
+                <tr>
+                    <th>Computador</th>
+                    <th>Ciclo de Reloj</th>
+                    <th>CPI</th>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td>250 ps</td>
+                    <td>2.0</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>500 ps</td>
+                    <td>1.2</td>
+                </tr>
+            </table>
+            
+            <p><strong>Cálculo:</strong></p>
+            <ul>
+                <li>Tiempo A = I × 2.0 × 250ps = 500 × I ps</li>
+                <li>Tiempo B = I × 1.2 × 500ps = 600 × I ps</li>
+            </ul>
+            <p>✅ El computador A es <strong>1.2 veces más rápido</strong> que B.</p>
+        </div>
+
+        <h3>📋 Cálculo de CPI Total</h3>
+        <div class="example">
+            <p><strong>Problema:</strong> Calcular CPI total con la siguiente distribución:</p>
+            <table>
+                <tr>
+                    <th>Tipo de Instrucción</th>
+                    <th>% Ocurrencia</th>
+                    <th>Ciclos por Instrucción</th>
+                </tr>
+                <tr>
+                    <td>ALU</td>
+                    <td>38%</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>Load & Store</td>
+                    <td>15%</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>Branch</td>
+                    <td>42%</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td>Otras</td>
+                    <td>5%</td>
+                    <td>5</td>
+                </tr>
+            </table>
+            
+            <div class="formula">
+                CPI = (38×1 + 15×3 + 42×4 + 5×5) / 100 = 2.76
+            </div>
+        </div>
+
+        <h2>5. Otras Métricas de Rendimiento</h2>
+        
+        <div class="concept-box">
+            <h3>📈 MIPS y MFLOPS</h3>
+            
+            <p><strong>MIPS (Millions of Instructions Per Second):</strong></p>
+            <div class="formula">
+                MIPS = # Instrucciones / (Tiempo × 10⁶)
+                <br>
+                MIPS = Tasa de Reloj / (CPI × 10⁶)
+            </div>
+            
+            <p style="margin-top: 20px;"><strong>MFLOPS (Millions of Floating Point Operations Per Second):</strong></p>
+            <div class="formula">
+                MFLOPS = # Instrucciones Punto Flotante / (Tiempo × 10⁶)
+            </div>
+            
+            <p style="margin-top: 15px;">También existen: GFLOPS, TFLOPS, PFLOPS...</p>
+        </div>
+
+        <div class="important">
+            <p>⚠️ <strong>Limitación del MIPS:</strong> Las instrucciones NO son equivalentes entre diferentes computadores. Un procesador con más MIPS no necesariamente es más rápido.</p>
+        </div>
+
+        <h2>6. Componentes del Rendimiento</h2>
+        
+        <table>
+            <tr>
+                <th>Componente</th>
+                <th>Unidad</th>
+                <th>Afectado por</th>
+            </tr>
+            <tr>
+                <td>Tiempo de ejecución de CPU</td>
+                <td>Segundos por programa</td>
+                <td>Todos los demás componentes</td>
+            </tr>
+            <tr>
+                <td>Conteo de instrucciones</td>
+                <td># instrucciones</td>
+                <td>ISA + Compilador</td>
+            </tr>
+            <tr>
+                <td>CPI</td>
+                <td>Ciclos por instrucción</td>
+                <td>Organización del procesador + ISA</td>
+            </tr>
+            <tr>
+                <td>Tiempo de ciclo de reloj</td>
+                <td>Segundos por ciclo</td>
+                <td>Tecnología del hardware</td>
+            </tr>
+        </table>
+
+        <h2>7. Benchmarks</h2>
+        
+        <div class="concept-box">
+            <h3>🎯 ¿Qué es un Benchmark?</h3>
+            <p><strong>Benchmark:</strong> Un programa específicamente usado para medir y comparar el rendimiento de un computador.</p>
+            
+            <h4 style="margin-top: 20px;">Tipos de Benchmarks:</h4>
+            <ul>
+                <li><strong>Programas representativos:</strong> SPEC, SYSMARK</li>
+                <li><strong>Kernels:</strong> Fragmentos de código de programas reales (Linpack)</li>
+                <li><strong>Programas "juguete":</strong> Ejemplo: Quicksort</li>
+                <li><strong>Programas sintéticos:</strong> Mezcla de instrucciones (Whetstone, Dhrystone)</li>
+            </ul>
+        </div>
+
+        <h3>🏆 SPEC (System Performance Evaluation Corporation)</h3>
+        <div class="definition">
+            <ul>
+                <li>Conjunto estándar de benchmarks</li>
+                <li>CPU-intensive, basado en programas reales</li>
+                <li>SPEC CPU 2017: 43 benchmarks</li>
+                <li>Dos modos: <strong>"base"</strong> (compilación estricta) vs <strong>"peak"</strong> (a elección)</li>
+            </ul>
+        </div>
+
+        <h2>8. Ley de Amdahl</h2>
+        
+        <div class="concept-box">
+            <h3>⚡ Ley de Amdahl</h3>
+            <p><em>"La mejora obtenida en el rendimiento de un sistema debido a la alteración de uno de sus componentes está limitada por la fracción de tiempo que se utiliza dicho componente"</em></p>
+            
+            <div class="formula">
+                Speedup = 1 / [(1 - F) + (F / S)]
+            </div>
+            
+            <p style="text-align: center; margin-top: 15px;">
+                <strong>F:</strong> Fracción del tiempo atribuido a la sección mejorada<br>
+                <strong>S:</strong> Aceleración conseguida para esa sección
+            </p>
+        </div>
+
+        <div class="example">
+            <h4>💻 Ejemplo de Ley de Amdahl:</h4>
+            <p><strong>Situación:</strong> Un servidor web mejora su CPU para consultas. La nueva CPU es 20× más rápida. El procesador antiguo se usaba 70% del tiempo en consultas.</p>
+            
+            <p><strong>Solución:</strong></p>
+            <ul>
+                <li>F = 0.7 (70% del tiempo)</li>
+                <li>S = 20 (20 veces más rápido)</li>
+            </ul>
+            
+            <div class="formula">
+                Speedup = 1 / [(1 - 0.7) + (0.7 / 20)]
+                <br>
+                Speedup = 1 / [0.3 + 0.035] = 1 / 0.335
+                <br>
+                Speedup ≈ 2.99× más rápido
+            </div>
+            
+            <p>💡 Aunque la CPU es 20× más rápida, el sistema completo solo es ~3× más rápido porque solo se usa el 70% del tiempo.</p>
+        </div>
+
+        <h2>9. Otros Factores de Rendimiento</h2>
+        
+        <div class="concept-box">
+            <ul>
+                <li>🔌 <strong>I/O:</strong> Velocidad de entrada/salida</li>
+                <li>🔄 <strong>Comunicación interprocesador:</strong> En sistemas multiprocesador</li>
+                <li>💾 <strong>Coherencia de memoria caché:</strong> Sincronización de cachés</li>
+                <li>📊 <strong>Jerarquía de memoria:</strong> Caché L1, L2, L3, RAM, disco</li>
+            </ul>
+        </div>
+
+        <h2>10. Conceptos Clave para Recordar</h2>
+        
+        <div class="important">
+            <h4>✅ Verdades Fundamentales:</h4>
+            <ul>
+                <li>El <strong>tiempo de ejecución</strong> es la mejor métrica de rendimiento</li>
+                <li>Mayor frecuencia de reloj ≠ Mejor rendimiento</li>
+                <li>El CPI puede variar entre implementaciones de la misma ISA</li>
+                <li>Las prestaciones dependen de: algoritmo, lenguaje, compilador, arquitectura y hardware</li>
+                <li>Solo los <strong>benchmarks</strong> dan una visión precisa del rendimiento real</li>
+            </ul>
+        </div>
+
+        <div class="quiz-section">
+            <h2 style="color: #2d3748; text-align: center;">🎓 Quiz de Autoevaluación</h2>
+            
+            <div class="question">
+                <h4>Pregunta 1: ¿Cuál es la MEJOR métrica para medir el rendimiento de un computador?</h4>
+                <div class="option">
+                    <input type="radio" name="q1" value="a" id="q1a">
+                    <label for="q1a">A) Frecuencia de reloj (GHz)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" value="b" id="q1b">
+                    <label for="q1b">B) Número de instrucciones por segundo (MIPS)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" value="c" id="q1c">
+                    <label for="q1c">C) Tiempo de ejecución del programa</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" value="d" id="q1d">
+                    <label for="q1d">D) CPI (Ciclos Por Instrucción)</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Pregunta 2: Si un computador A ejecuta un programa en 1000 ms y un computador B en 800 ms, ¿cuánto más rápido es B respecto a A?</h4>
+                <div class="option">
+                    <input type="radio" name="q2" value="a" id="q2a">
+                    <label for="q2a">A) 0.8 veces más rápido</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" value="b" id="q2b">
+                    <label for="q2b">B) 1.25 veces más rápido</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" value="c" id="q2c">
+                    <label for="q2c">C) 1.5 veces más rápido</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" value="d" id="q2d">
+                    <label for="q2d">D) 2 veces más rápido</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Pregunta 3: ¿Qué afirma la Ley de Amdahl?</h4>
+                <div class="option">
+                    <input type="radio" name="q3" value="a" id="q3a">
+                    <label for="q3a">A) Duplicar la frecuencia de reloj duplica el rendimiento</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" value="b" id="q3b">
+                    <label for="q3b">B) La mejora del sistema está limitada por la fracción de tiempo del componente mejorado</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" value="c" id="q3c">
+                    <label for="q3c">C) El CPI siempre es constante para una ISA</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" value="d" id="q3d">
+                    <label for="q3d">D) Más procesadores siempre significa mejor rendimiento</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Pregunta 4: Si un procesador tiene una frecuencia de 3 GHz y un CPI de 2, ¿cuántos MIPS tiene?</h4>
+                <div class="option">
+                    <input type="radio" name="q4" value="a" id="q4a">
+                    <label for="q4a">A) 1500 MIPS</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q4" value="b" id="q4b">
+                    <label for="q4b">B) 3000 MIPS</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q4" value="c" id="q4c">
+                    <label for="q4c">C) 6000 MIPS</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q4" value="d" id="q4d">
+                    <label for="q4d">D) 12000 MIPS</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Pregunta 5: ¿Cuál de las siguientes afirmaciones es FALSA?</h4>
+                <div class="option">
+                    <input type="radio" name="q5" value="a" id="q5a">
+                    <label for="q5a">A) Un programa puede tener diferentes CPI dependiendo de la implementación del procesador</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q5" value="b" id="q5b">
+                    <label for="q5b">B) El computador más rápido siempre es el que tiene la mayor frecuencia de reloj</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q5" value="c" id="q5c">
+                    <label for="q5c">C) El tiempo de CPU no incluye tiempos de I/O</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q5" value="d" id="q5d">
+                    <label for="q5d">D) El throughput mide cuántas tareas se pueden ejecutar en un tiempo determinado</label>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkAnswers()">Verificar Respuestas</button><div id="result" class="result"></div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #667eea;">📚 Resumen Final de Fórmulas Importantes</h3>
+            
+            <div class="formula">
+                Tiempo de CPU = Instrucciones × CPI × Período de Reloj
+            </div>
+            
+            <div class="formula">
+                Tiempo de CPU = Ciclos de Reloj / Tasa de Reloj
+            </div>
+            
+            <div class="formula">
+                MIPS = Tasa de Reloj / (CPI × 10⁶)
+            </div>
+            
+            <div class="formula">
+                Speedup (Amdahl) = 1 / [(1 - F) + (F / S)]
+            </div>
+            
+            <div class="formula">
+                Speedup = Tiempo Antiguo / Tiempo Nuevo
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 10px;">
+            <p style="font-size: 0.9em; color: #666;">
+                📖 Material basado en: Patterson & Hennessy - Computer Organization and Design<br>
+                🎓 Universidad • Organización de Computadores • Prof. Viktor Tapia<br>
+                💻 Creado con fines educativos
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const answers = {
+                q1: 'c',  // Tiempo de ejecución
+                q2: 'b',  // 1000/800 = 1.25
+                q3: 'b',  // Ley de Amdahl
+                q4: 'a',  // 3000/2 = 1500 MIPS
+                q5: 'b'   // Falso: mayor frecuencia no significa siempre más rápido
+            };
+            
+            let score = 0;
+            let total = Object.keys(answers).length;
+            
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+            
+            const percentage = (score / total) * 100;
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.add('show');
+            
+            if (percentage === 100) {
+                resultDiv.className = 'result show correct';
+                resultDiv.innerHTML = `
+                    <h3>🎉 ¡Excelente! 🎉</h3>
+                    <p>Obtuviste ${score}/${total} respuestas correctas (${percentage}%)</p>
+                    <p>¡Dominas los conceptos de rendimiento de computadores!</p>
+                `;
+            } else if (percentage >= 60) {
+                resultDiv.className = 'result show correct';
+                resultDiv.innerHTML = `
+                    <h3>✅ ¡Bien hecho!</h3>
+                    <p>Obtuviste ${score}/${total} respuestas correctas (${percentage}%)</p>
+                    <p>Tienes una buena comprensión del tema.</p>
+                `;
+            } else {
+                resultDiv.className = 'result show incorrect';
+                resultDiv.innerHTML = `
+                    <h3>📚 Sigue estudiando</h3>
+                    <p>Obtuviste ${score}/${total} respuestas correctas (${percentage}%)</p>
+                    <p>Revisa el material nuevamente para mejorar tu comprensión.</p>
+                `;
+            }
+            
+            // Mostrar respuestas correctas
+            resultDiv.innerHTML += `
+                <div style="margin-top: 20px; text-align: left; background: white; padding: 15px; border-radius: 8px;">
+                    <h4>📝 Respuestas Correctas:</h4>
+                    <ol>
+                        <li><strong>C)</strong> Tiempo de ejecución del programa - Es la métrica más completa</li>
+                        <li><strong>B)</strong> 1.25 veces más rápido (1000ms / 800ms = 1.25)</li>
+                        <li><strong>B)</strong> La mejora está limitada por la fracción de tiempo del componente mejorado</li>
+                        <li><strong>A)</strong> 1500 MIPS (3000 MHz / 2 CPI = 1500 MIPS)</li>
+                        <li><strong>B)</strong> FALSO - Mayor frecuencia no garantiza mayor rendimiento</li>
+                    </ol>
+                </div>
+            `;
+            
+            // Scroll suave al resultado
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
